@@ -9,6 +9,10 @@
 [![Pull requests](https://img.shields.io/github/issues-pr/Nerdy-Technician/NerdyStore)](https://github.com/Nerdy-Technician/NerdyStore/pulls)
 [![License](https://img.shields.io/github/license/Nerdy-Technician/NerdyStore)](https://github.com/Nerdy-Technician/NerdyStore/blob/main/LICENSE)
 
+<p align="center">
+  <a href="https://discord.gg/FhwKMgupxB"><img src=".github/discord-button.svg" alt="Join the Discord" height="56"></a>
+</p>
+
 Storefront for Nexploy apps and Nexterm scripts, snippets, and themes.
 
 Live site: **[store.nerdytech.dev](https://store.nerdytech.dev/)**

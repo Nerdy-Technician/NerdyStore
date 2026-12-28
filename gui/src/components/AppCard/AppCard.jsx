@@ -1,10 +1,10 @@
 import "./styles.sass";
 import { Icon } from "@mdi/react";
-import { mdiPackageVariantClosed, mdiOpenInNew, mdiLinkVariant } from "@mdi/js";
+import { mdiPackageVariantClosed, mdiOpenInNew, mdiLinkVariant, mdiFileCodeOutline } from "@mdi/js";
 import { platformLabel } from "../../utils/platforms";
 import { stackBadges } from "../../utils/stacks";
 
-export const AppCard = ({ app, baseUrl, deployUrl, onDeploy }) => (
+export const AppCard = ({ app, baseUrl, deployUrl, onDeploy, onPreview }) => (
     <div className="app-card" onClick={onDeploy}>
         <div className="card-header">
             {app.hasLogo ? <img src={`${baseUrl}logos/${app.id}.png`} alt={app.name} className="app-icon" /> : <div className="app-icon-placeholder"><Icon path={mdiPackageVariantClosed} /></div>}
@@ -20,6 +20,11 @@ export const AppCard = ({ app, baseUrl, deployUrl, onDeploy }) => (
         )}
         <div className="app-content"><p className="app-description">{app.description || "No description available"}</p></div>
         <div className="card-actions">
+            {app.compose && onPreview && (
+                <button type="button" className="compose-btn" aria-label={`Preview compose for ${app.name}`} onClick={(e) => { e.stopPropagation(); onPreview(); }}>
+                    <Icon path={mdiFileCodeOutline} /><span>Compose</span>
+                </button>
+            )}
             {deployUrl ? (
                 <a className="deploy-btn" href={deployUrl} target="_blank" rel="noopener noreferrer" aria-label={`Deploy ${app.name}`} onClick={(e) => e.stopPropagation()}>
                     <Icon path={mdiOpenInNew} /><span>Deploy</span>
